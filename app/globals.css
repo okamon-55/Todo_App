@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary:   #f0fdf4;
+    --bg-secondary: #ffffff;
+    --text-primary: #14532d;
+    --accent:       #16a34a;
+  }
+
+  body {
+    @apply bg-green-50 text-green-950 antialiased;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  ::-webkit-scrollbar        { @apply w-1.5; }
+  ::-webkit-scrollbar-track  { @apply bg-green-100 rounded-full; }
+  ::-webkit-scrollbar-thumb  { @apply bg-green-400 rounded-full; }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/80 backdrop-blur-sm;
+  }
+  .card {
+    @apply glass rounded-2xl shadow-sm border border-green-100;
+  }
+  .btn-primary {
+    @apply bg-green-600 hover:bg-green-700 active:bg-green-800
+           text-white font-semibold rounded-xl px-5 py-2.5
+           transition-all duration-150 shadow-sm hover:shadow-md
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply hover:bg-green-100 active:bg-green-200
+           text-green-700 rounded-lg px-3 py-1.5
+           transition-all duration-150 active:scale-95;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-green-200 bg-white/90
+           px-4 py-2.5 text-green-900 placeholder-green-400
+           focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent
+           transition-all duration-150;
+  }
+}
